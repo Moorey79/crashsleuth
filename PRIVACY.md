@@ -1,29 +1,119 @@
-# CrashSleuth privacy policy
+# CrashSleuth privacy statement
 
-*Last updated: 24 November 2026*
+_Last updated: 9 December 2026. Publisher: Steve Moorey (contact: reports@directcompare.dev)._
 
-CrashSleuth is a Windows utility made by Steve Moorey (New South Wales, Australia). It works out why a PC crashes and fixes the cause. This policy covers the CrashSleuth app, whether installed from the Microsoft Store or from GitHub.
+CrashSleuth diagnoses crashes on your own PC and keeps what it learns there. The one thing it sends on its own is a
+summary of a solved problem, after you've answered its question about what fixed it, and you can switch that off
+(below). It never sends your name, files or anything that identifies your PC.
 
 ## What CrashSleuth looks at
-To do its job, CrashSleuth reads information that's already on your PC: crash dumps, Windows event logs, drivers, installed programs, services, scheduled tasks, startup entries, Windows Security (Defender) settings, and performance counters. With the background monitor on, it also records memory and resource use, error dialogs (including a screenshot of the dialog), and changes to programs and settings. It also notes which programs connect to the internet (where to, when and how much, never what they send), keeps that for 24 hours where only administrators can read it, and leaves out programs that are signed and installed in Windows or Program Files, such as your browser. That's how it spots malware and adware calling home. After a crash it keeps a copy of Windows' full crash dump (which can hold anything that was in memory) for its deeper analysis, where only administrators can read it: the newest two, for 60 days at most, and only when there's plenty of free disk space.
 
-## Where it goes
-**Everything stays on your PC.** CrashSleuth keeps its history, reports and undo records in `C:\ProgramData\CrashSleuth` and your user folders. It has no accounts, no analytics, no advertising and no telemetry. Nothing about you or your PC is sent to the developer or anyone else.
+To work out why a PC is unstable, CrashSleuth reads information Windows already keeps, on your PC only:
 
-## The only things it downloads
-- **Known-issue rules:** about once a day it checks for an updated, digitally signed rules file at github.com/Moorey79/crashsleuth-rules. Nothing is uploaded. GitHub sees an ordinary download request, under GitHub's own privacy policy.
-- **CrashSleuth's own updates (the GitHub version only; the Store version is updated by the Store):** about once a day, and when you choose Check for updates, it reads a small, digitally signed list of the latest version from github.com/Moorey79/crashsleuth and, if there's a newer one, downloads only the parts that changed. Nothing is uploaded. GitHub sees an ordinary download request, under GitHub's own privacy policy. You can make it ask first, or stop it checking, from the tray menu.
-- **Microsoft's crash analyser (optional):** if a crash dump needs it, and you've allowed it, CrashSleuth downloads Microsoft's debugging tools and symbol files from Microsoft's servers, under Microsoft's privacy policy.
-- **Driver updates on offer:** once a day a scan asks Windows Update (Windows' own service) which newer drivers it has for this PC. Windows Update contacts Microsoft the same way it does for your normal updates. A driver is installed only if you choose that fix.
+- Windows event logs, Windows Error Reporting records and crash dump files
+- the list of installed programs, drivers, services, scheduled tasks and startup entries
+- hardware details (processor, memory, disks, BIOS) and disk health counters
+- how much memory and how many Windows resources each running program uses, sampled every 5 minutes by the
+  background monitor
+- error messages that pop up on screen, with a screenshot of each one, if the tray icon is running
+- which programs connect to the internet: where to (address and web name), when, and how much data, never what
+  they send or receive. Programs that are signed and installed in Windows or Program Files (your browser, Windows
+  itself) are left out and not recorded. This is how CrashSleuth spots malware and adware calling home.
 
-## Sharing reports
-CrashSleuth never sends a report by itself. Every scan saves a **-shareable** copy with your user names, PC name, email, network and web addresses, and error-dialog screenshots removed (though it still lists installed software). If you choose to email a report to `reports@directcompare.dev`, it is used only to help you and improve CrashSleuth, is never shared with anyone else, and is deleted on request.
+It doesn't read your documents, photos, email, browsing history or passwords.
 
-## AI assistants
-If you connect CrashSleuth to the Claude desktop app (off unless you turn it on), Claude can run scans and read reports on your PC. What Claude does with that information is covered by Anthropic's privacy policy.
+## Where it is kept, and for how long
+
+| What | Where | Kept for |
+| --- | --- | --- |
+| Background monitor samples | `C:\ProgramData\CrashSleuth\monitor-service\samples` | 14 days |
+| Alerts | `C:\ProgramData\CrashSleuth\monitor-service\alerts.jsonl` | 30 days |
+| A copy of the latest one or two full crash dumps (Windows overwrites its own at the next crash; a dump can hold anything that was in memory) | `C:\ProgramData\CrashSleuth\dumps` (only administrators can read it; only kept when there's plenty of free space) | the newest two, 60 days at most |
+| Network watch (which programs went online, where and when) | `C:\ProgramData\CrashSleuth\monitor-service\private` (only administrators can read it) | 24 hours |
+| Error messages and their screenshots | your own `AppData\Local\CrashSleuth\dialogs` (other users of the PC can't read them) | 30 days |
+| Change history (programs, drivers, services added or removed) | `C:\ProgramData\CrashSleuth\history.db` | until you delete it |
+| Scan reports | `Documents\CrashSleuth Reports` | until you delete them (the app has a "Delete old reports" button) |
+| Undo records for fixes | `C:\ProgramData\CrashSleuth\undo` | until you delete them |
+
+Uninstalling CrashSleuth removes the program and its background service. The folders above stay, so a reinstall
+keeps its history; delete them by hand if you want everything gone.
+
+## What goes over the internet
+
+CrashSleuth has no tracking, analytics or advertising, and no account. It only connects to the internet for these:
+
+- **Known-issue rules.** About once a day it downloads an updated rules file from CrashSleuth's GitHub page. The
+  download is checked against CrashSleuth's signature before use. Nothing about your PC is sent; GitHub sees an
+  ordinary download request (your IP address and CrashSleuth's version number).
+- **CrashSleuth's own updates** (the version from GitHub; the Microsoft Store version is updated by the Store). About
+  once a day, and when you choose Check for updates, it reads a small signed list of the latest version from
+  CrashSleuth's GitHub page and, if there's a newer one, downloads only the changed parts. Nothing about your PC is
+  sent; GitHub sees an ordinary download request (your IP address and CrashSleuth's version number). You can make it
+  ask first, or stop it checking, from the tray menu (CrashSleuth updates).
+- **Microsoft's crash-dump tools,** only if you leave "Allow downloading Microsoft's crash analyser" ticked. When a
+  crash dump needs it, CrashSleuth downloads Microsoft's debugger and the matching Windows symbol files from Microsoft.
+  Microsoft sees which Windows files' symbols were requested, as with any debugger.
+- **Driver updates on offer.** Once a day a scan asks Windows Update (Windows' own service) which newer drivers it
+  has for this PC. Windows Update contacts Microsoft the same way it does for your normal updates. Nothing else is
+  sent, and a driver is installed only if you apply that fix.
+
+## Sharing what fixed a problem
+
+When a problem has stayed away long enough to count as solved, CrashSleuth asks you what fixed it, once. After you
+answer, it sends a summary of that case to CrashSleuth's own collection point (run by the publisher on Cloudflare), so
+it can learn which conclusions turned out right across many PCs. This is on unless you turn it off: untick it on the
+question itself, or in Settings > Sharing, or run `CrashSleuth.exe --set-sharing off`.
+
+**What's in the summary:**
+
+- what CrashSleuth concluded, how sure it was, when the problem happened and when it stopped;
+- your answer, with names, email addresses, network addresses and similar details removed;
+- what changed on the PC around that time (programs, drivers, services and startup entries added or removed), with
+  folder paths that contain your user name removed;
+- the kind of PC: Windows version, processor, motherboard, maker and model, BIOS version and date, memory size and
+  sticks, graphics card;
+- a random number made when CrashSleuth was installed, so several cases from one PC can be told apart. It's made from
+  nothing on the PC: reinstalling Windows gives a new one.
+- The full reports only go if you tick that on the question itself.
+
+**What's never in it:** your name or user name, the PC's name, serial numbers, network or MAC addresses, product keys,
+your files or anything from your user folders.
+
+**Who sees it:** only the publisher. The collection point notes a scrambled form of your network address for up to 36
+hours, only to stop one sender flooding it, and doesn't keep the address itself.
+
+**How long it's kept:** only until the publisher collects it, and 30 days at most. At that point the part about the
+crash is taken out: what CrashSleuth concluded and how sure it was, when the problem happened and stopped, how it
+ended, the CrashSleuth versions and the kind of PC. That part is kept to measure CrashSleuth's accuracy, and nothing in
+it leads back to you or your PC. Everything else, including your answer, the list of changes and the random number, is
+deleted. Because nothing that leads back to your PC is kept after that, a case can't be found again later to remove;
+if you'd rather not take part, turn sharing off.
+
+A PC with a technician licence also sends that licence's code with its summary. Only the licence's id is kept, so a
+shop's cases can still be counted for the shop.
+
+## When information leaves your PC because you chose it
+
+- **Sending a report.** If you email a report (for example to the tester inbox), it goes wherever you send it. Use
+  **Show the copy to share** first: that copy has your user names, the PC's name, email and network addresses, the
+  web addresses programs connected to, and screenshots removed. Diagnostic details (programs, drivers, stop codes, versions) stay in, because they're what
+  makes the report useful.
+- **The Claude connection** (optional, off unless you tick it at install). If you connect CrashSleuth to the Claude
+  desktop app and ask Claude to scan or read a report, the report's text is sent to Anthropic as part of that
+  conversation, under Anthropic's own privacy policy. Claude can't change anything on your PC unless you allow AI
+  fixes, and even then each fix needs you to click Yes in Windows' admin prompt.
+
+## Changes CrashSleuth makes to your PC
+
+Scans only read. Fixes change things only when you apply them, or by themselves only if you chose "Let CrashSleuth
+remove adware and malware leftovers by itself". Every fix is recorded and can be undone from the Undo history tab.
+To trace what installs unwanted software, CrashSleuth switches on some of Windows' own audit logging while its
+monitor runs; pausing or removing the monitor puts those settings back.
 
 ## Children
+
 CrashSleuth isn't aimed at children and collects nothing from anyone.
 
-## Contact
-Questions or deletion requests: reports@directcompare.dev
+## Questions
+
+Email reports@directcompare.dev.
