@@ -29,7 +29,9 @@ OR, if you really don't trust anything with those warnings, you can get it from 
 
 ## Privacy
 
-Nothing about your PC is sent anywhere automatically. Reports stay on your PC (`Documents > CrashSleuth Reports`) unless you choose to email one. The background monitor notes which programs go online (where to and when, never what they send), leaves out signed programs in Windows and Program Files such as your browser, and keeps it for 24 hours where only administrators can read it. Full details: [privacy policy](PRIVACY.md). CrashSleuth downloads Microsoft's free crash analyser (WinDbg) the first time it finds crash dumps, small signed updates to its list of known problems, and (once a day) new versions of itself, downloading only what changed.
+CrashSleuth analyses crashes on your PC. In versions with solved-case sharing, sharing is on by default. After you answer what fixed a problem, CrashSleuth can send a case summary to the publisher. You can turn this off on the question itself or in the app’s sharing settings. A full report is only included if you choose that option.
+
+The [privacy statement](PRIVACY.md) explains what the summary contains, what stays on your PC, and what is shared if you choose to email a report or use the optional Claude connection.
 
 ## Sending a report
 
