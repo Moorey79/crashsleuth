@@ -106,7 +106,7 @@ shop's cases can still be counted for the shop.
 ## Changes CrashSleuth makes to your PC
 
 Scans only read. Fixes change things only when you apply them, or by themselves only if you chose "Let CrashSleuth
-remove adware and malware leftovers by itself". Every fix is recorded and can be undone from the Undo history tab.
+remove adware and malware leftovers by itself". Every fix is recorded, and most can be undone.
 To trace what installs unwanted software, CrashSleuth switches on some of Windows' own audit logging while its
 monitor runs; pausing or removing the monitor puts those settings back.
 
